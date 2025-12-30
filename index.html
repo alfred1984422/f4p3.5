@@ -1,9 +1,28 @@
+您真是觀察入微！第三題原本的圖示在旋轉後的幾何關係上確實畫錯了（旋轉方向與座標變化不直觀，且未能清楚呈現「長度變小」的特徵）。
+
+為了讓這題的物理觀念（矢量三角形分析）更直觀易懂，我重新設計了圖示場景：
+
+1. **Before**：設定 $F_1$ 向上，$F_2$ 向右，此時 $F_3$ 為斜邊（最長）。
+2. **After**：$F_2$ 順時針轉 90 度變為向下。此時 $F_1$ 與 $F_2$ 方向相反（相消），$F_3$ 只需要補足剩下的短缺部分（變得很短）。
+
+這樣「變小」的結論會非常明顯。
+
+以下是修正後的 **
+
+1. **Before**：設定 $F_1$ 向上，$F_2$ 向右，此時 $F_3$ 為斜邊（最長）。
+2. **After**：$F_2$ 順時針轉 90 度變為向下。此時 $F_1$ 與 $F_2$ 方向相反（相消），$F_3$ 只需要補足剩下的短缺部分（變得很短）。
+
+這樣「變小」的結論會非常明顯。
+
+以下是修正後的 **完整代碼**（包含了針對手機端的優化以及修正後的 Q3 圖示與提示）：
+
+```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>3.5 共點力的平衡 - 具身互動實驗室 (Mobile V4)</title>
+    <title>3.5 共點力的平衡 - 具身互動實驗室 (Mobile Fix)</title>
     <style>
         :root {
             --primary: #2c3e50;
@@ -19,9 +38,8 @@
             line-height: 1.6;
             background-color: #f4f6f8;
             margin: 0;
-            padding: 10px; /* 手機端減少外邊距 */
+            padding: 10px;
             color: #333;
-            /* 防止iOS點擊高亮 */
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -30,7 +48,7 @@
             width: 100%;
             margin: 0 auto;
             background: white;
-            padding: 20px 15px; /* 調整內距 */
+            padding: 20px 15px;
             border-radius: 15px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             box-sizing: border-box;
@@ -40,7 +58,7 @@
             text-align: center; 
             border-bottom: 3px solid var(--accent); 
             padding-bottom: 15px; 
-            font-size: 1.5rem; /* 手機端字體稍小 */
+            font-size: 1.5rem;
             color: var(--primary);
         }
         
@@ -82,7 +100,7 @@
             background: #333;
             padding: 10px;
             border-radius: 8px;
-            flex-wrap: wrap; /* 允許換行 */
+            flex-wrap: wrap;
         }
 
         .mode-btn {
@@ -95,7 +113,7 @@
             transition: 0.3s;
             font-weight: bold;
             font-size: 0.9rem;
-            flex: 1 1 40%; /* 手機上按鈕變大 */
+            flex: 1 1 40%;
         }
 
         .mode-btn.active {
@@ -111,15 +129,14 @@
             display: block;
             margin: 0 auto;
             box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
-            /* 響應式 Canvas */
             width: 100% !important;
             height: auto !important;
-            touch-action: none; /* 防止觸控拖動時滾動頁面 */
+            touch-action: none;
         }
 
         .data-panel {
             display: flex;
-            flex-direction: column; /* 手機優先：垂直排列 */
+            flex-direction: column;
             align-items: center;
             gap: 5px;
             font-family: monospace;
@@ -129,7 +146,6 @@
             border-radius: 5px;
         }
 
-        /* 平板以上改回水平排列 */
         @media (min-width: 600px) {
             .data-panel {
                 flex-direction: row;
@@ -149,7 +165,7 @@
         
         .svg-container {
             display: flex;
-            flex-direction: column; /* 手機預設垂直 */
+            flex-direction: column;
             align-items: center;
             gap: 15px;
             margin: 15px 0;
@@ -165,7 +181,7 @@
         .question-svg {
             border: 1px dashed #ccc;
             background: white;
-            max-width: 100%; /* 防止圖片溢出 */
+            max-width: 100%;
             height: auto;
         }
 
@@ -184,7 +200,6 @@
             cursor: pointer;
             transition: 0.2s;
             font-size: 16px;
-            /* 增加點擊區域 */
             min-height: 50px;
         }
 
@@ -285,7 +300,7 @@
     </div>
 
     <div class="section">
-        <h2>3. 觀念闖關 (可修正)</h2>
+        <h2>3. 觀念闖關 (修正版)</h2>
         <div id="quiz-container">
             <div class="quiz-card active" id="q1">
                 <h3>Q1. 關於「活結」模型</h3>
@@ -311,7 +326,7 @@
                 </div>
                 <div class="hint-box" id="hint1">
                     💡 <strong>提示：</strong>
-                    活結保證 $T_1 = T_2$。當角度變大，為了拉住同樣的重物，繩子需要出更大的力。
+                    活結保證 $T_1 = T_2$。當 A 向右移，繩子夾角變大。為了拉住同樣的重物，繩子需要出更大的力（分力變小，合力要維持，總力需變大）。
                 </div>
             </div>
 
@@ -347,29 +362,35 @@
             
             <div class="quiz-card" id="q3">
                 <h3>Q3. 矢量三角形分析</h3>
-                <p>三力平衡。$F_1$ 不變，$F_2$ 順時針轉 90 度，則 $F_3$ 大小如何變化？(觀察下圖連線長度)</p>
+                <p>三力平衡。$F_1$ 保持不變，將 $F_2$ 順時針轉 90 度（從水平變鉛直），如下圖所示。則封閉三角形所需的第三力 $F_3$ 大小如何變化？</p>
                 <div class="svg-container">
                     <div>
-                        <svg class="question-svg" width="150" height="150" viewBox="0 0 180 180">
-                            <text x="70" y="20">Before</text>
-                            <path d="M 90 150 L 90 80 L 160 150 Z" stroke="#ccc" stroke-width="1" fill="none" stroke-dasharray="3,3"/>
-                            <line x1="90" y1="150" x2="90" y2="80" stroke="#3498db" stroke-width="3" marker-end="url(#arrow-b)"/>
-                            <text x="60" y="115" fill="#3498db">F1</text>
-                            <line x1="90" y1="80" x2="160" y2="150" stroke="#e67e22" stroke-width="3" marker-end="url(#arrow-o)"/>
-                            <text x="135" y="105" fill="#e67e22">F2</text>
-                            <line x1="160" y1="150" x2="90" y2="150" stroke="#9b59b6" stroke-width="3" marker-end="url(#arrow-p)"/>
-                            <text x="110" y="165" fill="#9b59b6">F3</text>
+                        <svg class="question-svg" width="180" height="180" viewBox="0 0 180 180">
+                            <text x="70" y="25" font-weight="bold">Before</text>
+                            <path d="M 60 150 L 60 90 L 140 90 Z" stroke="#eee" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                            
+                            <line x1="60" y1="150" x2="60" y2="90" stroke="#3498db" stroke-width="4" marker-end="url(#arrow-b)"/>
+                            <text x="35" y="120" fill="#3498db" font-weight="bold">F1</text>
+                            
+                            <line x1="60" y1="90" x2="140" y2="90" stroke="#e67e22" stroke-width="4" marker-end="url(#arrow-o)"/>
+                            <text x="100" y="80" fill="#e67e22" font-weight="bold">F2</text>
+                            
+                            <line x1="140" y1="90" x2="60" y2="150" stroke="#9b59b6" stroke-width="4" marker-end="url(#arrow-p)"/>
+                            <text x="105" y="135" fill="#9b59b6" font-weight="bold">F3</text>
                         </svg>
                     </div>
                     <div>
-                        <svg class="question-svg" width="150" height="150" viewBox="0 0 180 180">
-                             <text x="70" y="20">After</text>
-                             <path d="M 90 150 L 90 80 L 20 10 Z" stroke="#ccc" stroke-width="1" fill="none" stroke-dasharray="3,3"/>
-                             <line x1="90" y1="150" x2="90" y2="80" stroke="#3498db" stroke-width="3" marker-end="url(#arrow-b)"/>
-                             <line x1="90" y1="80" x2="20" y2="10" stroke="#e67e22" stroke-width="3" marker-end="url(#arrow-o)"/>
-                             <text x="45" y="35" fill="#e67e22">F2'</text>
-                             <line x1="20" y1="10" x2="90" y2="150" stroke="#9b59b6" stroke-width="3" marker-end="url(#arrow-p)"/>
-                             <text x="40" y="90" fill="#9b59b6">F3'</text>
+                        <svg class="question-svg" width="180" height="180" viewBox="0 0 180 180">
+                             <text x="75" y="25" font-weight="bold">After</text>
+                             <line x1="60" y1="150" x2="60" y2="170" stroke="#eee" stroke-width="10" stroke-opacity="0.3"/>
+                             
+                             <line x1="60" y1="150" x2="60" y2="90" stroke="#3498db" stroke-width="4" marker-end="url(#arrow-b)"/>
+                             
+                             <line x1="60" y1="90" x2="60" y2="170" stroke="#e67e22" stroke-width="4" marker-end="url(#arrow-o)"/>
+                             <text x="70" y="170" fill="#e67e22" font-weight="bold">F2'</text>
+                             
+                             <line x1="60" y1="170" x2="60" y2="150" stroke="#9b59b6" stroke-width="4" marker-end="url(#arrow-p)"/>
+                             <text x="70" y="145" fill="#9b59b6" font-weight="bold">F3'</text>
                         </svg>
                     </div>
                 </div>
@@ -380,7 +401,9 @@
                 </div>
                 <div class="hint-box" id="hint3">
                     💡 <strong>提示：</strong>
-                    看右圖的紫色箭頭長度，明顯比左圖的短。矢量三角形法：從 $F_2$ 的頭連回 $F_1$ 的尾。
+                    觀察圖形變化：
+                    <br><strong>左圖：</strong> $F_1$ 向上，$F_2$ 向右，兩者夾角 90 度，$F_3$ 是斜邊（最長）。
+                    <br><strong>右圖：</strong> $F_2$ 轉到向下。此時 $F_1$ (上) 和 $F_2$ (下) 方向相反互相抵銷，$F_3$ 只需要補足中間微小的差距（變得很短）。
                 </div>
             </div>
 
@@ -440,27 +463,19 @@
     // 通用工具：獲取縮放後的座標 (適配手機與桌面)
     function getPointerPos(e, canvas) {
         const rect = canvas.getBoundingClientRect();
-        // 計算 Canvas 實際顯示與內部解析度的比例
         const scaleX = canvas.width / rect.width;
         const scaleY = canvas.height / rect.height;
-        
         let clientX = e.clientX;
         let clientY = e.clientY;
-
-        // 如果是觸控事件
         if (e.touches && e.touches.length > 0) {
             clientX = e.touches[0].clientX;
             clientY = e.touches[0].clientY;
         }
-
-        return {
-            x: (clientX - rect.left) * scaleX,
-            y: (clientY - rect.top) * scaleY
-        };
+        return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
     }
 
     // ============================================
-    // 1. 繩索模型
+    // 1. Rope Lab
     // ============================================
     const ropeCanvas = document.getElementById('ropeCanvas');
     const rCtx = ropeCanvas.getContext('2d');
@@ -478,102 +493,61 @@
         drawRope();
     }
 
-    // 處理開始拖曳
     function handleRopeStart(e) {
         const pos = getPointerPos(e, ropeCanvas);
-        if (Math.hypot(pos.x - knot.x, pos.y - knot.y) < 50) { // 加大判定範圍方便手指點擊
+        if (Math.hypot(pos.x - knot.x, pos.y - knot.y) < 60) { 
             isDraggingRope = true;
-            // 防止手機滾動
             if(e.type === 'touchstart') e.preventDefault();
         }
     }
 
-    // 處理拖曳中
     function handleRopeMove(e) {
         if (!isDraggingRope) return;
-        if(e.type === 'touchmove') e.preventDefault(); // 防止滾動
-
+        if(e.type === 'touchmove') e.preventDefault();
         const pos = getPointerPos(e, ropeCanvas);
         let mx = pos.x, my = pos.y;
-        
-        // 限制範圍
         if (mx < 150) mx = 150; if (mx > 650) mx = 650; 
         if (my < 100) my = 100; if (my > 350) my = 350;
-        
         if (ropeMode === 'live') mx = (anchorL.x + anchorR.x) / 2; 
         knot.x = mx; knot.y = my;
         drawRope();
     }
 
-    // 綁定事件 (同時支援滑鼠與觸控)
     ropeCanvas.addEventListener('mousedown', handleRopeStart);
     ropeCanvas.addEventListener('touchstart', handleRopeStart, {passive: false});
-    
     ropeCanvas.addEventListener('mousemove', handleRopeMove);
     ropeCanvas.addEventListener('touchmove', handleRopeMove, {passive: false});
-
     window.addEventListener('mouseup', () => isDraggingRope = false);
     window.addEventListener('touchend', () => isDraggingRope = false);
 
     function drawRope() {
         rCtx.clearRect(0, 0, ropeCanvas.width, ropeCanvas.height);
+        rCtx.fillStyle = '#aaa'; rCtx.fillRect(anchorL.x-10, anchorL.y-10, 20, 10); rCtx.fillRect(anchorR.x-10, anchorR.y-10, 20, 10);
+        rCtx.beginPath(); rCtx.moveTo(anchorL.x, anchorL.y); rCtx.lineTo(knot.x, knot.y); rCtx.lineTo(anchorR.x, anchorR.y); rCtx.lineWidth = 4; rCtx.strokeStyle = ropeMode === 'live' ? '#e74c3c' : '#3498db'; rCtx.stroke();
+        rCtx.beginPath(); rCtx.moveTo(knot.x, knot.y); rCtx.lineTo(knot.x, knot.y + 60); rCtx.strokeStyle = '#555'; rCtx.lineWidth = 2; rCtx.stroke();
+        rCtx.fillStyle = '#555'; rCtx.fillRect(knot.x - 15, knot.y + 60, 30, 30); rCtx.fillStyle = 'white'; rCtx.font = "16px Arial"; rCtx.fillText("m", knot.x - 6, knot.y + 80);
+        rCtx.beginPath(); rCtx.arc(knot.x, knot.y, ropeMode === 'live' ? 12 : 8, 0, Math.PI * 2); rCtx.fillStyle = ropeMode === 'live' ? 'white' : '#3498db'; rCtx.fill(); rCtx.stroke();
         
-        // 繪製錨點
-        rCtx.fillStyle = '#aaa';
-        rCtx.fillRect(anchorL.x-10, anchorL.y-10, 20, 10); 
-        rCtx.fillRect(anchorR.x-10, anchorR.y-10, 20, 10);
-        
-        // 繪製繩子
-        rCtx.beginPath(); 
-        rCtx.moveTo(anchorL.x, anchorL.y); 
-        rCtx.lineTo(knot.x, knot.y); 
-        rCtx.lineTo(anchorR.x, anchorR.y); 
-        rCtx.lineWidth = 4; 
-        rCtx.strokeStyle = ropeMode === 'live' ? '#e74c3c' : '#3498db'; 
-        rCtx.stroke();
-        
-        // 重物
-        rCtx.beginPath(); rCtx.moveTo(knot.x, knot.y); rCtx.lineTo(knot.x, knot.y + 60); 
-        rCtx.strokeStyle = '#555'; rCtx.lineWidth = 2; rCtx.stroke();
-        rCtx.fillStyle = '#555'; rCtx.fillRect(knot.x - 15, knot.y + 60, 30, 30); 
-        rCtx.fillStyle = 'white'; rCtx.font = "16px Arial"; rCtx.fillText("m", knot.x - 6, knot.y + 80);
-        
-        // 結點
-        rCtx.beginPath(); 
-        rCtx.arc(knot.x, knot.y, ropeMode === 'live' ? 12 : 8, 0, Math.PI * 2); 
-        rCtx.fillStyle = ropeMode === 'live' ? 'white' : '#3498db'; 
-        rCtx.fill(); rCtx.stroke();
-        
-        // 計算
         const G = 100; 
         const theta1 = Math.atan2(knot.y - anchorL.y, knot.x - anchorL.x); 
         const theta2 = Math.atan2(knot.y - anchorR.y, anchorR.x - knot.x);
-        
         const T2 = G / ( (Math.cos(theta2)/Math.cos(theta1))*Math.sin(theta1) + Math.sin(theta2) ); 
         const T1 = T2 * Math.cos(theta2) / Math.cos(theta1);
         
         document.getElementById('rope-t1').innerText = T1 > 0 ? Math.round(T1) : 'err'; 
         document.getElementById('rope-t2').innerText = T2 > 0 ? Math.round(T2) : 'err';
-        
         const statusEl = document.getElementById('rope-status');
-        if (ropeMode === 'live') { 
-            statusEl.innerText = "T1 = T2 (活結張力相等)"; statusEl.style.color = "#27ae60"; 
-        } else { 
-            const diff = Math.abs(T1 - T2);
-            statusEl.innerText = diff < 1 ? "剛好對稱" : "張力不相等"; 
-            statusEl.style.color = diff < 1 ? "#f39c12" : "#e74c3c"; 
-        }
+        if (ropeMode === 'live') { statusEl.innerText = "T1 = T2 (活結)"; statusEl.style.color = "#27ae60"; } 
+        else { const diff = Math.abs(T1 - T2); statusEl.innerText = diff < 1 ? "剛好對稱" : "張力不相等"; statusEl.style.color = diff < 1 ? "#f39c12" : "#e74c3c"; }
     }
     drawRope();
 
     // ============================================
-    // 2. 桿件模型
+    // 2. Rod Lab
     // ============================================
     const rodCanvas = document.getElementById('rodCanvas');
     const dCtx = rodCanvas.getContext('2d');
-    let rodMode = 'fixed'; 
-    let forceAngle = Math.PI; 
-    let rodEnd = { x: 400, y: 200 };
+    let rodMode = 'fixed'; let forceAngle = Math.PI; let rodEnd = { x: 400, y: 200 };
     const wallX = 100, rodLen = 300;
 
     function setRodMode(mode) {
@@ -587,83 +561,51 @@
     function handleRodMove(e) {
         if(e.type === 'touchmove') e.preventDefault();
         const pos = getPointerPos(e, rodCanvas);
-        // 計算滑鼠/手指相對於桿端點的角度
         forceAngle = Math.atan2(pos.y - rodEnd.y, pos.x - rodEnd.x);
         drawRod();
     }
 
     rodCanvas.addEventListener('mousemove', handleRodMove);
     rodCanvas.addEventListener('touchmove', handleRodMove, {passive: false});
-    // 點擊也會觸發一次更新
     rodCanvas.addEventListener('mousedown', handleRodMove);
     rodCanvas.addEventListener('touchstart', handleRodMove, {passive: false});
 
     function drawArrow(ctx, fromX, fromY, angle, len, color, label) {
         const toX = fromX + Math.cos(angle) * len, toY = fromY + Math.sin(angle) * len;
-        ctx.beginPath(); ctx.lineWidth = 5; ctx.strokeStyle = color; 
-        ctx.moveTo(fromX, fromY); ctx.lineTo(toX, toY); ctx.stroke();
-        
+        ctx.beginPath(); ctx.lineWidth = 5; ctx.strokeStyle = color; ctx.moveTo(fromX, fromY); ctx.lineTo(toX, toY); ctx.stroke();
         const headLen = 15; 
-        ctx.beginPath(); ctx.fillStyle = color; 
-        ctx.moveTo(toX, toY); 
-        ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI/6), toY - headLen * Math.sin(angle - Math.PI/6)); 
-        ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI/6), toY - headLen * Math.sin(angle + Math.PI/6)); 
-        ctx.fill();
-        
-        if (label) { 
-            ctx.fillStyle = color; ctx.font = "bold 24px Arial"; 
-            ctx.fillText(label, toX + 10, toY); 
-        }
+        ctx.beginPath(); ctx.fillStyle = color; ctx.moveTo(toX, toY); ctx.lineTo(toX - headLen * Math.cos(angle - Math.PI/6), toY - headLen * Math.sin(angle - Math.PI/6)); ctx.lineTo(toX - headLen * Math.cos(angle + Math.PI/6), toY - headLen * Math.sin(angle + Math.PI/6)); ctx.fill();
+        if (label) { ctx.fillStyle = color; ctx.font = "bold 24px Arial"; ctx.fillText(label, toX + 10, toY); }
     }
 
     function drawRod() {
         dCtx.clearRect(0, 0, rodCanvas.width, rodCanvas.height);
-        
-        // 牆壁
         dCtx.fillStyle = '#555'; dCtx.fillRect(80, 50, 20, 300);
-        
-        let currentRodAngle = 0;
-        if (rodMode === 'hinge') currentRodAngle = forceAngle;
-        
-        const endX = wallX + Math.cos(currentRodAngle) * rodLen;
-        const endY = 200 + Math.sin(currentRodAngle) * rodLen;
+        let currentRodAngle = 0; if (rodMode === 'hinge') currentRodAngle = forceAngle;
+        const endX = wallX + Math.cos(currentRodAngle) * rodLen, endY = 200 + Math.sin(currentRodAngle) * rodLen;
         rodEnd = {x: endX, y: endY};
         
-        // 桿子
-        dCtx.beginPath(); dCtx.moveTo(wallX, 200); dCtx.lineTo(endX, endY); 
-        dCtx.lineWidth = 12; dCtx.strokeStyle = '#ecf0f1'; dCtx.stroke();
+        dCtx.beginPath(); dCtx.moveTo(wallX, 200); dCtx.lineTo(endX, endY); dCtx.lineWidth = 12; dCtx.strokeStyle = '#ecf0f1'; dCtx.stroke();
+        dCtx.beginPath(); dCtx.arc(wallX, 200, 10, 0, Math.PI*2); dCtx.fillStyle = rodMode === 'hinge' ? '#f1c40f' : '#555'; dCtx.fill();
         
-        // 鉸鏈點
-        dCtx.beginPath(); dCtx.arc(wallX, 200, 10, 0, Math.PI*2); 
-        dCtx.fillStyle = rodMode === 'hinge' ? '#f1c40f' : '#555'; dCtx.fill();
-        
-        // 外力 F (紅色)
         drawArrow(dCtx, endX, endY, forceAngle, 100, '#e74c3c', 'F');
-        
-        // 彈力 N (綠色)
         let nAngle = forceAngle + Math.PI;
         const rodIsHoriz = Math.abs(Math.sin(currentRodAngle)) < 0.05;
         const forceIsHoriz = Math.abs(Math.sin(forceAngle)) < 0.05;
         
         if (rodMode === 'hinge') { 
-            document.getElementById('rod-status').innerText = "沿桿方向"; 
-            document.getElementById('rod-status').style.color = "#27ae60"; 
+            document.getElementById('rod-status').innerText = "沿桿方向"; document.getElementById('rod-status').style.color = "#27ae60"; 
         } else {
             document.getElementById('rod-status').innerText = (rodIsHoriz && forceIsHoriz) ? "偶然沿桿" : "不一定沿桿";
             document.getElementById('rod-status').style.color = (rodIsHoriz && forceIsHoriz) ? "#f39c12" : "#e74c3c";
         }
         drawArrow(dCtx, wallX, 200, nAngle, 100, '#2ecc71', 'N');
-        
-        // 虛線延長
-        dCtx.beginPath(); dCtx.setLineDash([5, 5]); 
-        dCtx.moveTo(wallX, 200); 
-        dCtx.lineTo(wallX + Math.cos(currentRodAngle)*400, 200 + Math.sin(currentRodAngle)*400); 
-        dCtx.strokeStyle = 'rgba(255,255,255,0.2)'; dCtx.stroke(); dCtx.setLineDash([]);
+        dCtx.beginPath(); dCtx.setLineDash([5, 5]); dCtx.moveTo(wallX, 200); dCtx.lineTo(wallX + Math.cos(currentRodAngle)*400, 200 + Math.sin(currentRodAngle)*400); dCtx.strokeStyle = 'rgba(255,255,255,0.2)'; dCtx.stroke(); dCtx.setLineDash([]);
     }
     drawRod();
 
     // ============================================
-    // 3. 練習題邏輯
+    // 3. Quiz Logic
     // ============================================
     let score = 0;
     const totalQ = 4;
@@ -690,7 +632,6 @@
         document.getElementById('q' + currentId).style.display = 'none';
         if (currentId < totalQ) {
             document.getElementById('q' + (currentId + 1)).classList.add('active');
-            // 滾動到題目頂部
             document.getElementById('quiz-container').scrollIntoView({behavior: 'smooth'});
         } else {
             showScore();
@@ -708,3 +649,4 @@
 
 </body>
 </html>
+```
